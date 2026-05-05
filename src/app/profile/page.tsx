@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 
@@ -57,21 +57,40 @@ function DecorativeShape({
 
 export default function ProfilePage() {
   const router = useRouter();
-  const [profile, setProfile] = useState<Profile | null>(() => {
-    const raw = sessionStorage.getItem("neostudent_profile");
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [notFound, setNotFound] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const raw = typeof window !== "undefined" ? sessionStorage.getItem("neostudent_profile") : null;
     if (!raw) {
-      return null;
+      setNotFound(true);
+      setIsLoading(false);
+      return;
     }
     try {
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      setProfile(parsed);
     } catch {
-      return null;
+      setNotFound(true);
     }
-  });
-  const [notFound, setNotFound] = useState<boolean>(() => {
-    const raw = sessionStorage.getItem("neostudent_profile");
-    return !raw;
-  });
+    setIsLoading(false);
+  }, []);
+
+  // Loading
+  if (isLoading || !profile) {
+    return (
+      <>
+        <Navbar />
+        <main className="max-w-4xl mx-auto px-4 py-20 text-center">
+          <div className="inline-block bg-neo-dark-card border-[4px] border-neo-blue neo-shadow p-8">
+            <div className="text-4xl mb-4 animate-bounce">⏳</div>
+            <p className="font-extrabold text-xl text-white">Loading your profile...</p>
+          </div>
+        </main>
+      </>
+    );
+  }
 
   // No profile
   if (notFound) {
@@ -88,21 +107,6 @@ export default function ProfilePage() {
             <button onClick={() => router.push("/")} className="neo-btn bg-neo-blue text-white px-6 py-3 text-sm">
               ← Go Home
             </button>
-          </div>
-        </main>
-      </>
-    );
-  }
-
-  // Loading
-  if (!profile) {
-    return (
-      <>
-        <Navbar />
-        <main className="max-w-4xl mx-auto px-4 py-20 text-center">
-          <div className="inline-block bg-neo-dark-card border-[4px] border-neo-blue neo-shadow p-8">
-            <div className="text-4xl mb-4 animate-bounce">⏳</div>
-            <p className="font-extrabold text-xl text-white">Loading your profile...</p>
           </div>
         </main>
       </>
