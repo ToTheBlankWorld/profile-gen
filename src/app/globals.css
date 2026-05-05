@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neo-yellow: #FFE500;
+  --color-neo-red: #FF6B6B;
+  --color-neo-blue: #3B82F6;
+  --color-neo-blue-light: #60A5FA;
+  --color-neo-blue-dark: #1E3A5F;
+  --color-neo-blue-deeper: #0F172A;
+  --color-neo-pink: #FF90B3;
+  --color-neo-green: #22C55E;
+  --color-neo-orange: #FFB347;
+  --color-neo-purple: #B19CD9;
+  --color-neo-cyan: #06B6D4;
+  --color-neo-black: #0A0A0A;
+  --color-neo-white: #FFFFFF;
+  --color-neo-cream: #FFF8E7;
+  --color-neo-bg: #050508;
+  --color-neo-dark-card: #0C0F1A;
+  --color-neo-dark-input: #111827;
+
+  --font-family-heading: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-family-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-body);
+  background-color: var(--color-neo-bg);
+  color: var(--color-neo-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-heading);
+}
+
+/* Neobrutalism shadow utility — blue shadow on dark theme */
+.neo-shadow {
+  box-shadow: 5px 5px 0px 0px var(--color-neo-blue);
+}
+
+.neo-shadow-sm {
+  box-shadow: 3px 3px 0px 0px var(--color-neo-blue);
+}
+
+.neo-shadow-lg {
+  box-shadow: 8px 8px 0px 0px var(--color-neo-blue);
+}
+
+.neo-shadow-hover {
+  box-shadow: 5px 5px 0px 0px var(--color-neo-blue);
+  transition: all 0.15s ease;
+}
+
+.neo-shadow-hover:hover {
+  box-shadow: 2px 2px 0px 0px var(--color-neo-blue);
+  transform: translate(3px, 3px);
+}
+
+.neo-shadow-hover:active {
+  box-shadow: 0px 0px 0px 0px var(--color-neo-blue);
+  transform: translate(5px, 5px);
+}
+
+/* Buttons — blue shadow, colorful backgrounds */
+.neo-btn {
+  box-shadow: 5px 5px 0px 0px var(--color-neo-blue);
+  border: 3px solid var(--color-neo-blue);
+  transition: all 0.1s ease;
+  cursor: pointer;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.neo-btn:hover {
+  box-shadow: 3px 3px 0px 0px var(--color-neo-blue);
+  transform: translate(2px, 2px);
+}
+
+.neo-btn:active {
+  box-shadow: 0px 0px 0px 0px var(--color-neo-blue);
+  transform: translate(5px, 5px);
+}
+
+/* Inputs — dark themed with blue accent */
+.neo-input {
+  border: 3px solid var(--color-neo-blue);
+  box-shadow: 3px 3px 0px 0px var(--color-neo-blue);
+  transition: all 0.15s ease;
+  background: var(--color-neo-dark-input);
+  color: white;
+  font-family: var(--font-family-body);
+}
+
+.neo-input:focus {
+  outline: none;
+  box-shadow: 5px 5px 0px 0px var(--color-neo-blue);
+  transform: translate(-2px, -2px);
+  border-color: var(--color-neo-blue-light);
+}
+
+.neo-input::placeholder {
+  color: #555;
+  font-weight: 500;
+}
+
+/* Grid dot pattern for dark bg */
+.dot-pattern {
+  background-image: radial-gradient(circle, var(--color-neo-blue) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.05;
+}
+
+/* Animations */
+@keyframes slideText {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee {
+  animation: slideText 20s linear infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+.hover-wiggle:hover {
+  animation: wiggle 0.3s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-neo-bg);
+  border-left: 3px solid var(--color-neo-blue);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neo-blue-dark);
+  border: 3px solid var(--color-neo-blue);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-neo-blue);
+  color: white;
+}
